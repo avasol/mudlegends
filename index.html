@@ -332,6 +332,162 @@
     overflow: auto;
     display: none;
   }
+
+  .view-tabs {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .view-tab {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .view-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .view-tab.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .lineage-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 24px;
+  }
+  .lineage-card h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  .lineage-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  .lineage-svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  .lineage-svg {
+    width: 100%;
+    min-width: 760px;
+    height: auto;
+    display: block;
+  }
+  .lineage-node { cursor: pointer; }
+  .lineage-node rect {
+    transition: fill 0.15s ease, stroke 0.15s ease;
+  }
+  .lineage-node:hover rect {
+    stroke: var(--accent);
+    stroke-width: 2.2;
+    fill: #FFFDF8;
+  }
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    border-left: 2px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .tl-item {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 20px;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -35px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .tl-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .tl-year {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 2px 9px;
+    border-radius: 4px;
+  }
+  .tl-title {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--ink);
+  }
+  .tl-branch {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tl-body {
+    font-size: 14px;
+    color: var(--ink);
+    margin: 6px 0 10px;
+    line-height: 1.5;
+  }
+  .tl-cite {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .tl-cite a { color: var(--accent); text-decoration: none; }
+  .tl-cite a:hover { text-decoration: underline; }
+  .tl-chips {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .tl-chip {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .tl-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #FFFDF8;
+  }
+
 </style>
 </head>
 <body>
@@ -345,6 +501,10 @@
       <strong>only</strong> from verified public records or voluntary self-claims — zero guesswork, zero doxxing.
     </p>
     <div class="stats" id="stats"></div>
+    <div class="view-tabs" role="tablist" aria-label="View mode">
+      <button class="view-tab active" id="tab-grid" role="tab" aria-selected="true" data-view="grid">Contributor Grid</button>
+      <button class="view-tab" id="tab-timeline" role="tab" aria-selected="false" data-view="timeline">Lineage Timeline (1989–2026)</button>
+    </div>
   </div>
 </header>
 
@@ -372,6 +532,7 @@
 
 <main>
   <div class="grid" id="grid"></div>
+  <section id="timeline-view" style="display:none;"></section>
 </main>
 
 <footer>
@@ -550,8 +711,298 @@ document.getElementById("claim-form").addEventListener("submit", e => {
   out.style.display = "block";
 });
 
+
+const LINEAGE_MILESTONES = [
+  {
+    year: "1989",
+    branch: "Driver Origin · LPMud",
+    title: "Lars Pensjö Creates LPMud & the LPC Language",
+    body: "Written at Chalmers University of Technology (Gothenburg, April 1989), LPMud introduced an in-world C-like object-oriented language (LPC) so wizards could compile rooms, objects, and systems live inside a running world.",
+    citation: "fluffos/fluffos docs/archive/Credits.LPmud",
+    source_url: "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.LPmud",
+    ecosystem: "LPMud",
+    contributors: ["lars-pensjo", "lennart-augustsson", "henry-spencer", "sean-barrett"]
+  },
+  {
+    year: "1991",
+    branch: "Mudlib Lineage · TMI",
+    title: "The Mud Institute (TMI) Opens as an Open LPC Dev Hub",
+    body: "Founded by Buddha (Adam Beeman) with early core builders Sulam, Truilkan, Jubal, and Watcher, TMI became the proving ground where mudlib architecture, simul_efuns, and daemon design evolved in the open.",
+    citation: "kimdwch/tmi2 lib/adm/daemons/mand.c & Credits.MudOS",
+    source_url: "https://github.com/kimdwch/tmi2/blob/master/lib/adm/daemons/mand.c",
+    ecosystem: "TMI-2",
+    contributors: ["buddha", "sulam", "truilkan", "jubal", "watcher"]
+  },
+  {
+    year: "1992",
+    branch: "Driver Fork · MudOS",
+    title: "MudOS Forks from LPMud 3.1.2 — Mappings, Sockets & Runtime Config",
+    body: "Out of the TMI community, Truilkan, Wayfarer, Jacques, Sulam, Huthar, and Cynosure forged MudOS: adding native mappings, TCP/UDP socket efuns, runtime config files, and clean driver internals that powered a decade of MUDs.",
+    citation: "fluffos/fluffos docs/archive/Credits.MudOS",
+    source_url: "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
+    ecosystem: "MudOS",
+    contributors: ["truilkan", "wayfarer", "jacques", "sulam", "huthar", "cynosure"]
+  },
+  {
+    year: "1992",
+    branch: "Mudlib Lineage · Discworld",
+    title: "Discworld Mudlib Takes Shape Under Pinkfish",
+    body: "Pinkfish (David Bennett) and early Discworld builders developed one of the richest LPC worlds ever written, pioneering terminal color protocols, parse_command, and handler-driven architecture.",
+    citation: "quixadhal/discworld lib/doc/concepts/credits",
+    source_url: "https://github.com/quixadhal/discworld/blob/master/lib/doc/concepts/credits",
+    ecosystem: "Discworld",
+    contributors: ["pinkfish", "deutha", "turrican", "jeremy"]
+  },
+  {
+    year: "1992–1994",
+    branch: "Mudlib Lineage · Nightmare",
+    title: "Descartes Launches the Nightmare Mudlib",
+    body: "George Reese (Descartes) created the Nightmare mudlib (with early Praxis builders Shadowwolf and Manny), establishing a clean, modular MudOS library that later evolved into Dead Souls.",
+    citation: "fluffos/dead-souls lib/domains/Praxis/setter.lpc & doc/CREDITS",
+    source_url: "https://github.com/fluffos/dead-souls/blob/master/lib/doc/CREDITS",
+    ecosystem: "Nightmare",
+    contributors: ["descartes", "shadowwolf", "manny"]
+  },
+  {
+    year: "1992–1995",
+    branch: "Mudlib Lineage · TMI-2 Golden Era",
+    title: "TMI-2 Becomes the Reference MudOS Mudlib",
+    body: "Mobydick (234 file headers), Watcher (133), Pallando (99), Leto (96), Grendel (31), Inspiral (25), Blue, Brainstorm (Niels Provos), Rust (John Viega), Drizzt, and Dalto turned TMI-2 into the canonical open-source MudOS mudlib.",
+    citation: "kimdwch/tmi2 lib/obj/ChangeLog & lib/adm/etc/groups.bak",
+    source_url: "https://github.com/kimdwch/tmi2/blob/master/lib/obj/ChangeLog",
+    ecosystem: "TMI-2",
+    contributors: ["mobydick", "watcher", "pallando", "leto", "brainstorm", "rust", "blue", "grendel", "inspiral", "drizzt", "dalto"]
+  },
+  {
+    year: "1993–1997",
+    branch: "Driver Maturation · MudOS v21–v22",
+    title: "Beek Leads MudOS Through LPC→C, Performance & Multi-Platform Era",
+    body: "Tim Hollebeek (Beek) led MudOS across 269+ ChangeLog entries alongside Robocoder, Symmetry, Zak (386BSD), Fermat (MD5 crypt), and community contributors including Blackheart (June 1996 PACKAGE_GDBM diffs).",
+    citation: "MudOS ChangeLog.alpha & Credits.MudOS",
+    source_url: "https://discworld.starturtle.net/lpc/playing/documentation.c?path=/driver/Changes/ChangeLog.alpha",
+    ecosystem: "MudOS",
+    contributors: ["beek", "robocoder", "symmetry", "zak", "fermat", "blackheart"]
+  },
+  {
+    year: "1995–2000",
+    branch: "Mudlib Lineage · Lima",
+    title: "Deathblade, Beek & Rust Architect the Lima Mudlib",
+    body: "Built from scratch for modern MudOS parser efuns, Lima Bean (Deathblade 116 headers, Rust 95, Beek 57, followed by Tigran, Iizuka, Zifnab, Ohara, Yaynu) pushed natural-language parsing and clean object inheritance to a new standard.",
+    citation: "quixadhal/lima lib/obj/admtool/admtool2.c",
+    source_url: "https://github.com/quixadhal/lima/blob/master/lib/obj/admtool/admtool2.c",
+    ecosystem: "Lima",
+    contributors: ["deathblade", "rust", "beek", "tigran", "iizuka", "zifnab", "ohara", "yaynu"]
+  },
+  {
+    year: "1996–2014",
+    branch: "Preservation · Dead Souls & Discworld Distribution",
+    title: "Dead Souls Revival & Discworld Public Distribution",
+    body: "Blitz, Rush, and Lassondra expanded Dead Souls before Cratylus revived and preserved Dead Souls & TMI-2 via LPMuds.net (with Tim Johnson's I3 router); meanwhile Ceres, Taffyd, Terano, and Drakkos carried Discworld's public mudlib forward.",
+    citation: "fluffos/dead-souls lib/doc/CREDITS & quixadhal/discworld",
+    source_url: "https://github.com/fluffos/dead-souls/blob/master/lib/doc/CREDITS",
+    ecosystem: "Nightmare",
+    contributors: ["blitz", "rush", "lassondra", "cratylus", "tim-timmud", "ceres", "taffyd", "terano", "drakkos"]
+  },
+  {
+    year: "2007–2026",
+    branch: "Modern Driver Continuity · FluffOS",
+    title: "Wodan Forks FluffOS; Yucong Sun (sunyc) Carries LPC into 2026",
+    body: "Forked from MudOS for Discworld by Wodan and modernized into 64-bit C++20/UTF-8/WebSocket-ready FluffOS by Yucong Sun (sunyc), keeping 1989–1996 LPC worlds alive and runnable nearly four decades later.",
+    citation: "fluffos/fluffos Credits",
+    source_url: "https://github.com/fluffos/fluffos/blob/master/Credits",
+    ecosystem: "FluffOS",
+    contributors: ["wodan", "yucong-sun"]
+  }
+];
+
+let currentView = "grid";
+
+function ecoCount(eco) {
+  return DATA.contributors.filter(c => (c.ecosystem || []).includes(eco)).length;
+}
+
+function jumpToEcosystem(eco) {
+  switchView("grid");
+  activeFilter = eco;
+  query = "";
+  document.getElementById("search").value = "";
+  document.querySelectorAll("#filters .pill").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === eco);
+  });
+  renderGrid();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function jumpToContributor(id) {
+  switchView("grid");
+  activeFilter = "all";
+  query = "";
+  document.getElementById("search").value = "";
+  document.querySelectorAll("#filters .pill").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === "all");
+  });
+  renderGrid();
+  history.replaceState(null, "", "#" + id);
+  highlightAnchor();
+}
+
+function renderTimeline() {
+  const byId = Object.fromEntries(DATA.contributors.map(c => [c.id, c]));
+  const el = document.getElementById("timeline-view");
+  const svg = `
+    <div class="lineage-card">
+      <h2>1989–2026 Driver &amp; Mudlib Family Tree</h2>
+      <p class="lineage-sub">Click any lineage branch below to filter the Contributor Grid to that ecosystem.</p>
+      <div class="lineage-svg-wrap">
+        <svg class="lineage-svg" viewBox="0 0 980 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LPMud to MudOS to FluffOS lineage diagram">
+          <!-- Connectors -->
+          <path d="M185,145 C235,145 235,62 285,62" fill="none" stroke="#B8AC99" stroke-width="2"/>
+          <path d="M185,145 C235,145 235,145 285,145" fill="none" stroke="#B8AC99" stroke-width="2.5"/>
+          <path d="M185,145 C235,145 235,232 285,232" fill="none" stroke="#B8AC99" stroke-width="2"/>
+          <path d="M465,145 C515,145 515,48 565,48" fill="none" stroke="#B8AC99" stroke-width="2"/>
+          <path d="M465,145 C515,145 515,112 565,112" fill="none" stroke="#B8AC99" stroke-width="2"/>
+          <path d="M465,145 C515,145 515,176 565,176" fill="none" stroke="#B8AC99" stroke-width="2"/>
+          <path d="M465,145 C515,145 515,240 565,240" fill="none" stroke="#8C3B2B" stroke-width="2.5"/>
+          <path d="M745,240 L795,240" fill="none" stroke="#8C3B2B" stroke-width="2.5"/>
+          <path d="M465,62 C515,62 515,48 565,48" fill="none" stroke="#B8AC99" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+          <!-- Root: LPMud 1989 -->
+          <g class="lineage-node" data-eco="LPMud">
+            <rect x="15" y="110" width="170" height="70" rx="8" fill="#FBF8F2" stroke="#1F1B16" stroke-width="1.8"/>
+            <text x="27" y="133" font-family="ui-monospace,monospace" font-size="11" fill="#8C3B2B" font-weight="700">1989 · DRIVER</text>
+            <text x="27" y="152" font-family="Georgia,serif" font-size="15" fill="#1F1B16" font-weight="700">LPMud / LPC</text>
+            <text x="27" y="169" font-family="ui-monospace,monospace" font-size="11" fill="#625A50">Lars Pensjö · ${ecoCount("LPMud")} indexed</text>
+          </g>
+
+          <!-- TMI / TMI-2 -->
+          <g class="lineage-node" data-eco="TMI-2">
+            <rect x="285" y="27" width="180" height="70" rx="8" fill="#FBF8F2" stroke="#1B6B4A" stroke-width="1.8"/>
+            <text x="297" y="50" font-family="ui-monospace,monospace" font-size="11" fill="#1B6B4A" font-weight="700">1991–1996 · MUDLIB</text>
+            <text x="297" y="69" font-family="Georgia,serif" font-size="15" fill="#1F1B16" font-weight="700">TMI &amp; TMI-2</text>
+            <text x="297" y="86" font-family="ui-monospace,monospace" font-size="11" fill="#625A50">Buddha, Mobydick · ${ecoCount("TMI-2")} indexed</text>
+          </g>
+
+          <!-- MudOS -->
+          <g class="lineage-node" data-eco="MudOS">
+            <rect x="285" y="110" width="180" height="70" rx="8" fill="#FBF8F2" stroke="#8C3B2B" stroke-width="2"/>
+            <text x="297" y="133" font-family="ui-monospace,monospace" font-size="11" fill="#8C3B2B" font-weight="700">1992–2000s · DRIVER</text>
+            <text x="297" y="152" font-family="Georgia,serif" font-size="15" fill="#1F1B16" font-weight="700">MudOS</text>
+            <text x="297" y="169" font-family="ui-monospace,monospace" font-size="11" fill="#625A50">Truilkan, Beek · ${ecoCount("MudOS")} indexed</text>
+          </g>
+
+          <!-- Discworld (early) -->
+          <g class="lineage-node" data-eco="Discworld">
+            <rect x="285" y="197" width="180" height="70" rx="8" fill="#FBF8F2" stroke="#625A50" stroke-width="1.5"/>
+            <text x="297" y="220" font-family="ui-monospace,monospace" font-size="11" fill="#625A50" font-weight="700">1992–2026 · MUDLIB</text>
+            <text x="297" y="239" font-family="Georgia,serif" font-size="15" fill="#1F1B16" font-weight="700">Discworld</text>
+            <text x="297" y="256" font-family="ui-monospace,monospace" font-size="11" fill="#625A50">Pinkfish, Ceres · ${ecoCount("Discworld")} indexed</text>
+          </g>
+
+          <!-- Lima -->
+          <g class="lineage-node" data-eco="Lima">
+            <rect x="565" y="18" width="180" height="58" rx="8" fill="#FBF8F2" stroke="#625A50" stroke-width="1.5"/>
+            <text x="577" y="38" font-family="ui-monospace,monospace" font-size="10.5" fill="#625A50" font-weight="700">1995–2002 · MUDLIB</text>
+            <text x="577" y="55" font-family="Georgia,serif" font-size="14" fill="#1F1B16" font-weight="700">Lima Bean</text>
+            <text x="577" y="69" font-family="ui-monospace,monospace" font-size="10.5" fill="#625A50">Deathblade, Rust · ${ecoCount("Lima")}</text>
+          </g>
+
+          <!-- Nightmare / Dead Souls -->
+          <g class="lineage-node" data-eco="Nightmare">
+            <rect x="565" y="84" width="180" height="58" rx="8" fill="#FBF8F2" stroke="#625A50" stroke-width="1.5"/>
+            <text x="577" y="104" font-family="ui-monospace,monospace" font-size="10.5" fill="#625A50" font-weight="700">1992–2014 · MUDLIB</text>
+            <text x="577" y="121" font-family="Georgia,serif" font-size="14" fill="#1F1B16" font-weight="700">Nightmare / Dead Souls</text>
+            <text x="577" y="135" font-family="ui-monospace,monospace" font-size="10.5" fill="#625A50">Descartes, Cratylus · ${ecoCount("Nightmare")}</text>
+          </g>
+
+          <!-- MudOS v21/v22 community -->
+          <g class="lineage-node" data-eco="TMI-2">
+            <rect x="565" y="148" width="180" height="58" rx="8" fill="#FBF8F2" stroke="#625A50" stroke-width="1.5"/>
+            <text x="577" y="168" font-family="ui-monospace,monospace" font-size="10.5" fill="#625A50" font-weight="700">1996 · DRIVER / LIBS</text>
+            <text x="577" y="185" font-family="Georgia,serif" font-size="14" fill="#1F1B16" font-weight="700">TMI-2 / StarMUD Era</text>
+            <text x="577" y="199" font-family="ui-monospace,monospace" font-size="10.5" fill="#625A50">Leto, Blackheart, Fermat</text>
+          </g>
+
+          <!-- FluffOS (Wodan) -->
+          <g class="lineage-node" data-eco="FluffOS">
+            <rect x="565" y="212" width="180" height="58" rx="8" fill="#FBF8F2" stroke="#8C3B2B" stroke-width="1.8"/>
+            <text x="577" y="232" font-family="ui-monospace,monospace" font-size="10.5" fill="#8C3B2B" font-weight="700">2007–2016 · DRIVER</text>
+            <text x="577" y="249" font-family="Georgia,serif" font-size="14" fill="#1F1B16" font-weight="700">FluffOS (Wodan)</text>
+            <text x="577" y="263" font-family="ui-monospace,monospace" font-size="10.5" fill="#625A50">Discworld MudOS fork</text>
+          </g>
+
+          <!-- FluffOS 2026 -->
+          <g class="lineage-node" data-eco="FluffOS">
+            <rect x="795" y="212" width="170" height="58" rx="8" fill="#1F1B16" stroke="#1F1B16" stroke-width="1.8"/>
+            <text x="807" y="232" font-family="ui-monospace,monospace" font-size="10.5" fill="#D9B88C" font-weight="700">2017–2026 · LIVE</text>
+            <text x="807" y="249" font-family="Georgia,serif" font-size="14" fill="#FBF8F2" font-weight="700">FluffOS Modern</text>
+            <text x="807" y="263" font-family="ui-monospace,monospace" font-size="10.5" fill="#C9BEB0">sunyc · ${ecoCount("FluffOS")} indexed</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  `;
+
+  const list = LINEAGE_MILESTONES.map(m => {
+    const chips = m.contributors
+      .map(id => byId[id])
+      .filter(Boolean)
+      .map(c => `<button type="button" class="tl-chip" data-jump="${esc(c.id)}">${esc(c.handle)}${c.real_name && c.real_name !== c.handle ? " (" + esc(c.real_name) + ")" : ""}</button>`)
+      .join("");
+    return `
+      <article class="tl-item">
+        <div class="tl-head">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="tl-year">${esc(m.year)}</span>
+            <h3 class="tl-title">${esc(m.title)}</h3>
+          </div>
+          <span class="tl-branch">${esc(m.branch)}</span>
+        </div>
+        <p class="tl-body">${esc(m.body)}</p>
+        <div class="tl-cite">Primary Source: <a href="${esc(m.source_url)}" target="_blank" rel="noopener">${esc(m.citation)} ↗</a></div>
+        <div class="tl-chips">${chips}</div>
+      </article>
+    `;
+  }).join("");
+
+  el.innerHTML = svg + `<div class="timeline">${list}</div>`;
+
+  el.querySelectorAll(".lineage-node").forEach(node => {
+    node.addEventListener("click", () => jumpToEcosystem(node.dataset.eco));
+  });
+  el.querySelectorAll(".tl-chip").forEach(btn => {
+    btn.addEventListener("click", () => jumpToContributor(btn.dataset.jump));
+  });
+}
+
+function switchView(view) {
+  currentView = view;
+  const grid = document.getElementById("grid");
+  const tl = document.getElementById("timeline-view");
+  const controls = document.querySelector(".controls");
+  document.querySelectorAll(".view-tab").forEach(t => {
+    const on = t.dataset.view === view;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  if (view === "timeline") {
+    grid.style.display = "none";
+    controls.style.display = "none";
+    tl.style.display = "block";
+    renderTimeline();
+  } else {
+    tl.style.display = "none";
+    controls.style.display = "block";
+    grid.style.display = "grid";
+  }
+}
+
+document.querySelectorAll(".view-tab").forEach(t => {
+  t.addEventListener("click", () => switchView(t.dataset.view));
+});
+
 renderStats();
 renderGrid();
 </script>
+
 </body>
 </html>
