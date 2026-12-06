@@ -35,8 +35,13 @@
       "handle": "Lars",
       "real_name": "Lars Pensjö",
       "era": "1989+",
-      "ecosystem": ["LPMud", "LPC"],
-      "muds": ["Genesis LPMud"],
+      "ecosystem": [
+        "LPMud",
+        "LPC"
+      ],
+      "muds": [
+        "Genesis LPMud"
+      ],
       "historical_contribution": "Creator of the original LPMud game driver and the LPC programming language (April 1989, Chalmers University of Technology).",
       "primary_citation": "Credits.LPmud: 'The program was written originally by Lars Pensjö, April 1989 (lars@cd.chalmers.se).'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.LPmud",
@@ -49,8 +54,13 @@
       "handle": "Lennart Augustsson",
       "real_name": "Lennart Augustsson",
       "era": "1989–1990s",
-      "ecosystem": ["LPMud", "LPC"],
-      "muds": ["Chalmers / LPMud"],
+      "ecosystem": [
+        "LPMud",
+        "LPC"
+      ],
+      "muds": [
+        "Chalmers / LPMud"
+      ],
       "historical_contribution": "Convinced Lars Pensjö to implement a virtual stack machine compiler for LPC and implemented the built-in preprocessor.",
       "primary_citation": "Credits.LPmud: 'Lennart Augustsson convinced me to implement a compiler for a virtual stack machine. He also implemented the built-in preprocessor.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.LPmud",
@@ -63,8 +73,13 @@
       "handle": "Henry Spencer",
       "real_name": "Henry Spencer",
       "era": "1989+",
-      "ecosystem": ["LPMud", "LPC"],
-      "muds": ["Upstream C library"],
+      "ecosystem": [
+        "LPMud",
+        "LPC"
+      ],
+      "muds": [
+        "Upstream C library"
+      ],
       "historical_contribution": "Authored the regexp package embedded in LPMud.",
       "primary_citation": "Credits.LPmud: 'The regexp package was made by Henry Spencer.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.LPmud",
@@ -77,8 +92,12 @@
       "handle": "Sean T. Barrett",
       "real_name": "Sean T. Barrett",
       "era": "1989–1990s",
-      "ecosystem": ["LPMud"],
-      "muds": ["LPMud driver"],
+      "ecosystem": [
+        "LPMud"
+      ],
+      "muds": [
+        "LPMud driver"
+      ],
       "historical_contribution": "Implemented smalloc.c memory allocator for the LPMud driver.",
       "primary_citation": "Credits.LPmud: 'Sean T Barrett made smalloc.c.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.LPmud",
@@ -89,11 +108,23 @@
     {
       "id": "blackheart",
       "handle": "Blackheart",
-      "aliases": ["Butter@NuclearWar", "Margarin@Ancient Anguish"],
+      "aliases": [
+        "Butter@NuclearWar",
+        "Margarin@Ancient Anguish"
+      ],
       "real_name": "Thomas Avasol",
       "era": "1996",
-      "ecosystem": ["TMI-2", "MudOS", "LPC"],
-      "muds": ["TMI-2", "StarMUD", "NuclearWar", "Ancient Anguish"],
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2",
+        "StarMUD",
+        "NuclearWar",
+        "Ancient Anguish"
+      ],
       "historical_contribution": "TMI-2 contributor & StarMUD developer; contributed GDBM database support (PACKAGE_GDBM) to the MudOS driver (June 1996).",
       "primary_citation": "MudOS ChangeLog.alpha (June 1996, Tim Hollebeek): '* added Blackheart's diffs for using gdbm. See PACKAGE_GDBM'",
       "source_url": "https://discworld.starturtle.net/lpc/playing/documentation.c?path=/driver/Changes/ChangeLog.alpha",
@@ -106,8 +137,15 @@
       "handle": "Buddha",
       "real_name": "Adam Beeman",
       "era": "1991–1995",
-      "ecosystem": ["TMI-2", "MudOS", "LPC"],
-      "muds": ["TMI", "TMI-2"],
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI",
+        "TMI-2"
+      ],
       "historical_contribution": "Founder/host of The Mud Institute (TMI), the original MudOS development site, and MudOS driver/docs contributor.",
       "primary_citation": "Credits.MudOS: 'Thanks to Adam Beeman (Buddha) for making numerous suggestions on improving the MudOS driver and for providing the TMI site as the original MudOS development site.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -120,8 +158,16 @@
       "handle": "Beek",
       "real_name": "Tim Hollebeek",
       "era": "1993–1999",
-      "ecosystem": ["TMI-2", "MudOS", "LPC"],
-      "muds": ["TMI-2", "Lima", "MudOS"],
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2",
+        "Lima",
+        "MudOS"
+      ],
       "historical_contribution": "Primary MudOS driver maintainer (ChangeLog.alpha — 269+ entries), LPC-to-C compiler, compiler rewrite, function pointers.",
       "primary_citation": "Credits.MudOS: 'Tim Hollebeek (Beek) - LPC->C and patches, compiler rewrite, new function pointers, etc'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -134,8 +180,16 @@
       "handle": "Truilkan",
       "real_name": "John Garnett",
       "era": "1992–1995",
-      "ecosystem": ["TMI-2", "MudOS", "LPC"],
-      "muds": ["TMI", "TMI-2", "Portals"],
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI",
+        "TMI-2",
+        "Portals"
+      ],
       "historical_contribution": "MudOS co-architect: improved mappings, process_input & write_prompt callbacks, C++ comments, lazy resets, valid_override, shared strings.",
       "primary_citation": "Credits.MudOS: 'John Garnett (Truilkan) - improved mappings implementation, process_input and write_prompt callbacks, C++ style comments, lazy resets, master::valid_override callback, improved shared string management'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -148,8 +202,15 @@
       "handle": "Wayfarer",
       "real_name": "Erik Kay",
       "era": "1992–1994",
-      "ecosystem": ["TMI-2", "MudOS", "LPC"],
-      "muds": ["TMI", "Portals"],
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI",
+        "Portals"
+      ],
       "historical_contribution": "MudOS runtime config system, message() efun, and driver documentation.",
       "primary_citation": "Credits.MudOS: 'Erik Kay (Wayfarer) - runtime config system, message() efun, and others.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -162,8 +223,15 @@
       "handle": "Jacques",
       "real_name": "Dwayne Fontenot",
       "era": "1992–1994",
-      "ecosystem": ["TMI-2", "MudOS", "LPC"],
-      "muds": ["TMI", "Portals"],
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI",
+        "Portals"
+      ],
       "historical_contribution": "Major rewrite of MudOS comm.c, TCP socket efuns, and AIX 3.2 port.",
       "primary_citation": "Credits.MudOS: 'Dwayne Fontenot (Jacques) - major rewrite of comm.c, TCP socket efuns, ported to AIX 3.2.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -176,8 +244,15 @@
       "handle": "Sulam",
       "real_name": "James Waldrop",
       "era": "1992–1994",
-      "ecosystem": ["TMI-2", "MudOS", "LPC"],
-      "muds": ["TMI", "TMI-2"],
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI",
+        "TMI-2"
+      ],
       "historical_contribution": "TMI mudlib core developer; reorganized the giant switch in MudOS interpret.c into efunctions.c.",
       "primary_citation": "Credits.MudOS: 'James Waldrop (Sulam) - helped with reorganizing the huge switch in interpret.c into efunctions.c.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -190,8 +265,15 @@
       "handle": "Robocoder",
       "real_name": "Anthon Pang",
       "era": "1993–1996",
-      "ecosystem": ["TMI-2", "MudOS", "LPC"],
-      "muds": ["TMI-2", "MudOS"],
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2",
+        "MudOS"
+      ],
       "historical_contribution": "MudOS core patches, function-table search optimization, Amiga support, driver docs (12+ ChangeLog.alpha entries).",
       "primary_citation": "Credits.MudOS: 'Anthon Pang (Robocoder) - provided various patches, optimize function table search, amiga support'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -202,11 +284,18 @@
     {
       "id": "symmetry",
       "handle": "Symmetry",
-      "aliases": ["Cloud"],
+      "aliases": [
+        "Cloud"
+      ],
       "real_name": "Ti-Ming Chiang",
       "era": "1994–1997",
-      "ecosystem": ["MudOS", "LPC"],
-      "muds": ["MudOS"],
+      "ecosystem": [
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "MudOS"
+      ],
       "historical_contribution": "Deep MudOS runtime optimizations; array, mapping, and save_object rewrites (16+ ChangeLog.alpha entries).",
       "primary_citation": "Credits.MudOS: 'Ti-Ming Chiang (Symmetry, Cloud) - Countless optimizations; array, mapping and save_object rewrites'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -219,8 +308,14 @@
       "handle": "Deathblade",
       "real_name": "Greg Stein",
       "era": "1994–1998",
-      "ecosystem": ["MudOS", "LPC"],
-      "muds": ["Lima", "MudOS"],
+      "ecosystem": [
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "Lima",
+        "MudOS"
+      ],
       "historical_contribution": "MudOS fixes and bug reports; Lima mudlib co-creator.",
       "primary_citation": "Credits.MudOS: 'Greg Stein (Deathblade) - various fixes and bug reports'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -233,8 +328,14 @@
       "handle": "Descartes",
       "real_name": "George Reese",
       "era": "1993–1998",
-      "ecosystem": ["MudOS", "LPC"],
-      "muds": ["Nightmare", "Dead Souls"],
+      "ecosystem": [
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "Nightmare",
+        "Dead Souls"
+      ],
       "historical_contribution": "Original MudOS Win32 port, mSQL support, Nightmare & Dead Souls mudlibs, LPC manuals.",
       "primary_citation": "Credits.MudOS: 'George Reese (Descartes) - bug reports, original Win32 port, mSQL support'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -247,8 +348,13 @@
       "handle": "Pinkfish",
       "real_name": "David Bennett",
       "era": "1992–2000s",
-      "ecosystem": ["MudOS", "LPC"],
-      "muds": ["Discworld MUD"],
+      "ecosystem": [
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "Discworld MUD"
+      ],
       "historical_contribution": "Discworld MUD architect; MudOS parse_command, telnet negotiation in comm.c, and resolve() efun.",
       "primary_citation": "Credits.MudOS: 'David Bennett (Pinkfish) - provided enhancements for parse_command and for the telnet negotiation code in comm.c, and the resolve() efun.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -261,8 +367,13 @@
       "handle": "Zak",
       "real_name": "Luke Mewburn",
       "era": "1993–1995",
-      "ecosystem": ["MudOS", "LPC"],
-      "muds": ["MudOS"],
+      "ecosystem": [
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "MudOS"
+      ],
       "historical_contribution": "MudOS 386BSD port and extensive overhaul of MudOS man pages.",
       "primary_citation": "Credits.MudOS / Credits.docs: 'Luke Mewborn/Mewburn (Zak) - provided patches allowing MudOS to run on 386BSD; many helpful modifications to the MudOS man pages.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.docs",
@@ -273,11 +384,18 @@
     {
       "id": "cynosure",
       "handle": "Cynosure",
-      "aliases": ["Cygnus"],
+      "aliases": [
+        "Cygnus"
+      ],
       "real_name": "Dave Richards",
       "era": "1992–1994",
-      "ecosystem": ["MudOS", "LPC"],
-      "muds": ["MudOS"],
+      "ecosystem": [
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "MudOS"
+      ],
       "historical_contribution": "UDP socket efuns, enhanced TCP socket efuns, System V Release 3 port, time_expression() efun.",
       "primary_citation": "Credits.MudOS: 'Dave Richards (Cynosure/Cygnus) - UDP socket efuns, enhanced TCP socket efuns, ported MudOS to the Sequent Symmetry, and the time_expression() efun.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -290,8 +408,14 @@
       "handle": "Huthar",
       "real_name": "Stephen Iannce",
       "era": "1992–1994",
-      "ecosystem": ["MudOS", "LPC"],
-      "muds": ["TMI", "MudOS"],
+      "ecosystem": [
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI",
+        "MudOS"
+      ],
       "historical_contribution": "children() and message() efuns, extensive socket efunction testing.",
       "primary_citation": "Credits.MudOS: 'Stephen Iannce (Huthar) - children() and message() efuns, extensive testing of the socket efunctions.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
@@ -302,15 +426,22 @@
     {
       "id": "leto",
       "handle": "Leto",
-      "real_name": "",
+      "real_name": "Paul Wouters",
       "era": "1994–1997",
-      "ecosystem": ["TMI-2", "MudOS", "LPC"],
-      "muds": ["TMI-2", "Earthmud"],
-      "historical_contribution": "TMI-2 mudlib maintainer & MudOS tester (13+ mentions in ChangeLog.alpha including PACKAGE_UIDS / PACKAGE_MUDLIB_STATS reports).",
-      "primary_citation": "MudOS ChangeLog.alpha: 'PACKAGE_UIDS/PACKAGE_MUDLIB_STATS defines [reported by Leto]' (13 entries)",
-      "source_url": "https://discworld.starturtle.net/lpc/playing/documentation.c?path=/driver/Changes/ChangeLog.alpha",
-      "current_day_status": "handle_open_to_claim",
-      "current_day_summary": "Verified handle in MudOS ChangeLog.alpha & TMI-2; real identity & current-day profile open for voluntary self-claim.",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2",
+        "Earthmud"
+      ],
+      "historical_contribution": "Core TMI-2 maintainer & admin (96 file headers and 50+ ChangeLog entries across adm/daemons, obj/shells/term.c, and Intermud) plus 13+ MudOS ChangeLog.alpha bug reports and fixes.",
+      "primary_citation": "kimdwch/tmi2 lib/obj/ChangeLog: 'Paul Wouters (Leto)' + lib/adm/etc/groups.bak (admin) + MudOS ChangeLog.alpha",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/obj/ChangeLog",
+      "current_day_status": "name_in_credits_open",
+      "current_day_summary": "Real name verified in TMI-2 obj/ChangeLog; current-day profile open for verified public link or self-claim.",
       "current_day_url": ""
     },
     {
@@ -318,8 +449,14 @@
       "handle": "Wodan",
       "real_name": "",
       "era": "1996–2010s",
-      "ecosystem": ["MudOS", "FluffOS", "LPC"],
-      "muds": ["Discworld MUD"],
+      "ecosystem": [
+        "MudOS",
+        "FluffOS",
+        "LPC"
+      ],
+      "muds": [
+        "Discworld MUD"
+      ],
       "historical_contribution": "Discworld MUD driver maintainer; creator/maintainer of FluffOS (the modern continuation of MudOS).",
       "primary_citation": "MudOS ChangeLog.alpha: 'Wodan@Discworld' + FluffOS lineage.",
       "source_url": "https://discworld.starturtle.net/lpc/playing/documentation.c?path=/driver/Changes/ChangeLog.alpha",
@@ -332,8 +469,15 @@
       "handle": "Cratylus",
       "real_name": "",
       "era": "2000s–2010s",
-      "ecosystem": ["TMI-2", "FluffOS", "LPC"],
-      "muds": ["Dead Souls", "TMI-2 archive / LPMuds.net"],
+      "ecosystem": [
+        "TMI-2",
+        "FluffOS",
+        "LPC"
+      ],
+      "muds": [
+        "Dead Souls",
+        "TMI-2 archive / LPMuds.net"
+      ],
       "historical_contribution": "Steward of Dead Souls & LPMuds.net; preserved TMI-2 mudlib distributions for modern drivers.",
       "primary_citation": "kimdwch/tmi2 lib/adm/etc/groups: '(root) cratylus'",
       "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/adm/etc/groups",
@@ -346,8 +490,13 @@
       "handle": "sunyc",
       "real_name": "Yucong Sun",
       "era": "2017–2026",
-      "ecosystem": ["FluffOS", "LPC"],
-      "muds": ["FluffOS v2017+"],
+      "ecosystem": [
+        "FluffOS",
+        "LPC"
+      ],
+      "muds": [
+        "FluffOS v2017+"
+      ],
       "historical_contribution": "Primary author and modern maintainer of FluffOS v2017 & beyond on GitHub.",
       "primary_citation": "FluffOS Credits: 'FluffOS v2017 & beyond — Primary author: Yucong Sun'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/Credits",
@@ -360,13 +509,348 @@
       "handle": "Fermat",
       "real_name": "Ben Gras",
       "era": "1995–1998",
-      "ecosystem": ["MudOS", "LPC"],
-      "muds": ["MudOS"],
+      "ecosystem": [
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "MudOS"
+      ],
       "historical_contribution": "MD5 crypt() implementation and driver fixes in MudOS.",
       "primary_citation": "Credits.MudOS: 'Ben Gras (Fermat) - MD5 crypt(), various fixes'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
       "current_day_status": "name_in_credits_open",
       "current_day_summary": "Real name verified in Credits.MudOS; current-day profile open for verified public link or self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "mobydick",
+      "handle": "Mobydick",
+      "real_name": "Steve Schmidt",
+      "era": "1991–1995",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2"
+      ],
+      "historical_contribution": "Most prolific TMI-2 mudlib author in the archive (234 file headers across cmds/std, d/Fooland, d/Conf, adm/daemons, and cmds/adm).",
+      "primary_citation": "kimdwch/tmi2 lib/doc/daemons/ChangeLog & lib/d/Conf/text/our_rules.help: 'Steve Schmidt (Mobydick)' (234 file headers)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/doc/daemons/ChangeLog",
+      "current_day_status": "name_in_credits_open",
+      "current_day_summary": "Real name verified in TMI-2 ChangeLog & Conference docs; current-day profile open for verified public link or self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "watcher",
+      "handle": "Watcher",
+      "real_name": "Glenn Ferguson",
+      "era": "1991–1996",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI",
+        "TMI-2",
+        "GateWay"
+      ],
+      "historical_contribution": "Core TMI/TMI-2 mudlib builder (133 file headers across cmds/std, adm/daemons, cmds/ghost, cmds/wiz, cmds/file, and obj/shells/shsh.c).",
+      "primary_citation": "kimdwch/tmi2 lib/obj/shells/shsh.c: 'Created by Glenn Ferguson ( Watcher@TMI, GateWay )' (133 file headers)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/obj/shells/shsh.c",
+      "current_day_status": "name_in_credits_open",
+      "current_day_summary": "Real name verified in TMI-2 file headers; current-day profile open for verified public link or self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "pallando",
+      "handle": "Pallando",
+      "real_name": "Douglas Reay",
+      "era": "1991–1994",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2"
+      ],
+      "historical_contribution": "Major TMI-2 mudlib, daemon, simul_efun, and wizard-tool author (99 file headers including obj/tools/memopad.c, obj/guide.c, adm/daemons, and adm/simul_efun).",
+      "primary_citation": "kimdwch/tmi2 lib/obj/tools/memopad.c: '93-07-25 Written by Douglas Reay (Pallando @ TMI-2)' (99 file headers)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/obj/tools/memopad.c",
+      "current_day_status": "name_in_credits_open",
+      "current_day_summary": "Real name verified in TMI-2 file headers & ChangeLog; current-day profile open for verified public link or self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "brainstorm",
+      "handle": "Brainstorm",
+      "real_name": "Niels Provos",
+      "era": "1994–1996",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2"
+      ],
+      "historical_contribution": "TMI-2 admin and daemon contributor (18 ChangeLog entries in adm/daemons/ChangeLog; listed in adm/etc/groups.bak admin roster).",
+      "primary_citation": "kimdwch/tmi2 lib/adm/daemons/ChangeLog: 'Niels Provos (Brainstorm)' + lib/adm/etc/groups.bak (admin)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/adm/daemons/ChangeLog",
+      "current_day_status": "verified_public",
+      "current_day_summary": "Verified public record: German-American computer security & cryptography researcher (PhD U. Michigan; Distinguished Engineer at Google 2003–2018; bcrypt, OpenSSH, libevent).",
+      "current_day_url": "https://en.wikipedia.org/wiki/Niels_Provos"
+    },
+    {
+      "id": "rust",
+      "handle": "Rust",
+      "real_name": "John Viega",
+      "era": "1993–1996",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2",
+        "ZorkMud"
+      ],
+      "historical_contribution": "TMI-2 admin and mudlib contributor (11 file headers including adm/daemons/logind.c and cmds/xtra/_pipe.c; adm/etc/ChangeLog & groups.bak admin roster).",
+      "primary_citation": "kimdwch/tmi2 lib/adm/etc/ChangeLog: 'John Viega (Rust)' + lib/adm/daemons/logind.c (11 file headers)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/adm/etc/ChangeLog",
+      "current_day_status": "verified_public",
+      "current_day_summary": "Verified public record: American computer security author, researcher, and executive.",
+      "current_day_url": "https://en.wikipedia.org/wiki/John_Viega"
+    },
+    {
+      "id": "grendel",
+      "handle": "Grendel",
+      "real_name": "",
+      "era": "1991–1995",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2"
+      ],
+      "historical_contribution": "TMI-2 simul_efun, daemon, and admin command contributor (31 file headers including adm/simul_efun/get_object.c, adm/daemons/shutdownd.c, cmds/xtra/_rlog.c, and cmds/adm/_dewiz.c).",
+      "primary_citation": "kimdwch/tmi2 lib/cmds/xtra/_rlog.c: '93-07-10 Written by Grendel@tmi-2' (31 file headers)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/cmds/xtra/_rlog.c",
+      "current_day_status": "handle_only_open",
+      "current_day_summary": "Verified handle in TMI-2 headers; real name and current-day profile open to self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "inspiral",
+      "handle": "Inspiral",
+      "real_name": "",
+      "era": "1992–1996",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2",
+        "Tabor"
+      ],
+      "historical_contribution": "Channels daemon and network/Intermud contributor in TMI-2 (25 file headers across adm/daemons, cmds/xtra, cmds/adm, and adm/simul_efun).",
+      "primary_citation": "kimdwch/tmi2 lib/adm/daemons/channels-050596.c: 'Author: Inspiral@Tabor, et al' (25 file headers)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/adm/daemons/channels-050596.c",
+      "current_day_status": "handle_only_open",
+      "current_day_summary": "Verified handle in TMI-2 headers; real name and current-day profile open to self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "blue",
+      "handle": "Blue",
+      "real_name": "Leigh Blue Caldwell",
+      "era": "1994–1995",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2"
+      ],
+      "historical_contribution": "TMI-2 root administrator and mudlib maintainer (15 comment-header files across adm/obj/master/groups.c, adm/daemons/doc_d.c, adm/obj/mailer.c, and obj/tools/paintbrush.c).",
+      "primary_citation": "kimdwch/tmi2 lib/adm/obj/master/ChangeLog: 'Leigh Blue Caldwell (Blue)' + lib/adm/etc/groups.bak (root)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/adm/obj/master/ChangeLog",
+      "current_day_status": "name_in_credits_open",
+      "current_day_summary": "Real name verified in TMI-2 ChangeLog; current-day profile open for verified public link or self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "jubal",
+      "handle": "Jubal",
+      "real_name": "",
+      "era": "1991–1993",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI",
+        "TMI-2"
+      ],
+      "historical_contribution": "Early TMI daemon and formatting author (15 file headers including adm/daemons/mand.c, adm/daemons/domain.c, and include/writef.h).",
+      "primary_citation": "kimdwch/tmi2 lib/adm/daemons/mand.c: 'Creator : Jubal@TMI (10/20/91)' (15 file headers)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/adm/daemons/mand.c",
+      "current_day_status": "handle_only_open",
+      "current_day_summary": "Verified handle in TMI-2 headers; real name and current-day profile open to self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "drizzt",
+      "handle": "Drizzt",
+      "real_name": "Jon Travis",
+      "era": "1992–1996",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2",
+        "Darkpowers"
+      ],
+      "historical_contribution": "TMI-2 admin and Intermud-3 (I3) network daemon contributor (13 file headers across adm/daemons/network/I3 and obj/tools/scanner.c).",
+      "primary_citation": "kimdwch/tmi2 lib/include/ChangeLog: 'Jon Travis (Drizzt)' + lib/adm/etc/groups.bak (admin)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/include/ChangeLog",
+      "current_day_status": "name_in_credits_open",
+      "current_day_summary": "Real name verified in TMI-2 include/ChangeLog; current-day profile open for verified public link or self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "dalto",
+      "handle": "Dalto",
+      "real_name": "Evan Bowers",
+      "era": "1994–1996",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2"
+      ],
+      "historical_contribution": "TMI-2 admin and core object/command maintainer (18 ChangeLog entries across adm/obj/ChangeLog and cmds/xtra/ChangeLog).",
+      "primary_citation": "kimdwch/tmi2 lib/adm/obj/ChangeLog: 'Evan Bowers (Dalto)' + lib/adm/etc/groups.bak (admin)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/adm/obj/ChangeLog",
+      "current_day_status": "name_in_credits_open",
+      "current_day_summary": "Real name verified in TMI-2 adm/obj/ChangeLog; current-day profile open for verified public link or self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "val",
+      "handle": "Val",
+      "real_name": "Tero Pelander",
+      "era": "1994–1995",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI",
+        "TMI-2"
+      ],
+      "historical_contribution": "Author of TMI-2 file-utility commands including _diff.c, _patch.c, and _ls.c fixes (5 authored header files).",
+      "primary_citation": "kimdwch/tmi2 lib/cmds/file/_diff.c: 'Val@TMI (Jan 94)' (Tero Pelander)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/cmds/file/_diff.c",
+      "current_day_status": "name_in_credits_open",
+      "current_day_summary": "Real name verified in TMI-2 _diff.c header; current-day profile open for verified public link or self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "zeus",
+      "handle": "Zeus",
+      "real_name": "",
+      "era": "1992–1993",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2"
+      ],
+      "historical_contribution": "Party/team subsystem and command contributor in TMI-2 (8 file headers including cmds/std/_party.c, std/user/team.c, and cmds/file/_ts.c).",
+      "primary_citation": "kimdwch/tmi2 lib/std/user/team.c: 'written by Zeus for TMI-2 or compatible mudlibs' (8 file headers)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/std/user/team.c",
+      "current_day_status": "handle_only_open",
+      "current_day_summary": "Verified handle in TMI-2 headers; real name and current-day profile open to self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "megadeath",
+      "handle": "Megadeath",
+      "real_name": "",
+      "era": "1994–1996",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI-2"
+      ],
+      "historical_contribution": "TMI-2 language daemon and standard command author (8 file headers including adm/daemons/language.c).",
+      "primary_citation": "kimdwch/tmi2 lib/adm/daemons/language.c: 'Written by Megadeath@TMI-2' (8 file headers)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/adm/daemons/language.c",
+      "current_day_status": "handle_only_open",
+      "current_day_summary": "Verified handle in TMI-2 headers; real name and current-day profile open to self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "guile",
+      "handle": "Guile",
+      "real_name": "",
+      "era": "1992–1994",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI",
+        "TMI-2",
+        "Ultimud"
+      ],
+      "historical_contribution": "TMI-2 object, news daemon, and wizard utility author (6 file headers including obj/torch.c, adm/daemons/news.dev.c, and cmds/object/_ilist.c).",
+      "primary_citation": "kimdwch/tmi2 lib/obj/torch.c: 'Written by Guile@TMI-2, 11-8-92.' (6 file headers)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/obj/torch.c",
+      "current_day_status": "handle_only_open",
+      "current_day_summary": "Verified handle in TMI-2 headers; real name and current-day profile open to self-claim.",
+      "current_day_url": ""
+    },
+    {
+      "id": "whiplash",
+      "handle": "Whiplash",
+      "real_name": "",
+      "era": "1992–1994",
+      "ecosystem": [
+        "TMI-2",
+        "MudOS",
+        "LPC"
+      ],
+      "muds": [
+        "TMI",
+        "TMI-2"
+      ],
+      "historical_contribution": "Author of the TMI apropos daemon and wizard search command (5 file headers including adm/daemons/aproposd.c and cmds/wiz/_apropos.c).",
+      "primary_citation": "kimdwch/tmi2 lib/adm/daemons/aproposd.c: 'Created by Whiplash@TMI - 92/02/11' (5 file headers)",
+      "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/adm/daemons/aproposd.c",
+      "current_day_status": "handle_only_open",
+      "current_day_summary": "Verified handle in TMI-2 headers; real name and current-day profile open to self-claim.",
       "current_day_url": ""
     }
   ]
