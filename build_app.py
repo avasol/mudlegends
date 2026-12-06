@@ -344,6 +344,9 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="pills" id="filters">
       <button class="pill active" data-filter="all">All</button>
       <button class="pill" data-filter="TMI-2">TMI-2</button>
+      <button class="pill" data-filter="Lima">Lima</button>
+      <button class="pill" data-filter="Nightmare">Nightmare / DS</button>
+      <button class="pill" data-filter="Discworld">Discworld</button>
       <button class="pill" data-filter="MudOS">MudOS</button>
       <button class="pill" data-filter="LPMud">LPMud 1989</button>
       <button class="pill" data-filter="FluffOS">FluffOS</button>
@@ -417,7 +420,7 @@ function renderStats() {
 function matches(c) {
   if (activeFilter === "verified_public" && c.current_day_status !== "verified_public") return false;
   if (activeFilter === "open" && c.current_day_status === "verified_public") return false;
-  if (["TMI-2", "MudOS", "LPMud", "FluffOS"].includes(activeFilter) && !(c.ecosystem || []).includes(activeFilter)) return false;
+  if (["TMI-2", "Lima", "Nightmare", "Discworld", "MudOS", "LPMud", "FluffOS"].includes(activeFilter) && !(c.ecosystem || []).includes(activeFilter)) return false;
   if (!query) return true;
   const hay = [
     c.handle, c.real_name, (c.aliases || []).join(" "),
