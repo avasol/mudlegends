@@ -182,6 +182,20 @@ TEMPLATE = r"""<!DOCTYPE html>
     border-color: var(--accent);
     transform: translateY(-1px);
   }
+  .card.anchored, .card:target {
+    border-color: #1B6B4A;
+    box-shadow: 0 0 0 2px rgba(27, 107, 74, 0.25);
+  }
+  .anchor-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 400;
+    margin-left: 6px;
+    opacity: 0.55;
+  }
+  .anchor-link:hover { opacity: 1; color: var(--accent); }
   .card-top {
     display: flex;
     justify-content: space-between;
@@ -264,8 +278,13 @@ TEMPLATE = r"""<!DOCTYPE html>
     padding: 2px 8px;
     border-radius: 999px;
   }
+  .badge.self_attested { background: #1B6B4A; color: #FBF8F2; }
   .badge.verified_public { background: var(--verified-bg); color: var(--verified); }
   .badge.in_memoriam { background: #2E2A27; color: #F5EFE4; }
+  .links a.iamhere {
+    color: #1B6B4A;
+    font-weight: 600;
+  }
   .badge.name_in_credits_open { background: var(--credits-bg); color: var(--credits); }
   .badge.handle_open_to_claim { background: var(--open-bg); color: var(--open); }
   .today-text {
@@ -351,6 +370,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button class="pill" data-filter="MudOS">MudOS</button>
       <button class="pill" data-filter="LPMud">LPMud 1989</button>
       <button class="pill" data-filter="FluffOS">FluffOS</button>
+      <button class="pill" data-filter="self_attested">Self-Attested</button>
       <button class="pill" data-filter="verified_public">Verified Today</button>
       <button class="pill" data-filter="linkedin">LinkedIn</button>
       <button class="pill" data-filter="in_memoriam">In Memoriam</button>
@@ -395,6 +415,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 const DATA = __DATA_JSON__;
 
 const BADGE_LABEL = {
+  self_attested: "Self-Attested (I Am Here)",
   verified_public: "Verified (Public Record)",
   in_memoriam: "In Memoriam (Verified)",
   name_in_credits_open: "Name in 1990s Credits · Today Open",
@@ -406,14 +427,15 @@ let query = "";
 
 function renderStats() {
   const list = DATA.contributors;
-  const verified = list.filter(c => c.current_day_status === "verified_public").length;
+  const verified = list.filter(c => c.current_day_status === "verified_public" || c.current_day_status === "self_attested").length;
+  const selfAttested = list.filter(c => c.current_day_status === "self_attested").length;
   const creditsOpen = list.filter(c => c.current_day_status === "name_in_credits_open").length;
   const handleOpen = list.filter(c => c.current_day_status === "handle_open_to_claim").length;
   const tmi2 = list.filter(c => (c.ecosystem || []).includes("TMI-2")).length;
   document.getElementById("stats").innerHTML = `
     <div class="stat"><div class="num">${list.length}</div><div class="lbl">Primary-Cited Legends</div></div>
     <div class="stat"><div class="num">${tmi2}</div><div class="lbl">TMI / TMI-2 Lineage</div></div>
-    <div class="stat"><div class="num">${verified}</div><div class="lbl">Verified Today</div></div>
+    <div class="stat"><div class="num">${verified}</div><div class="lbl">Verified Today (${selfAttested} Self-Attested)</div></div>
     <div class="stat"><div class="num">${creditsOpen + handleOpen}</div><div class="lbl">Open to Claim / Link</div></div>
   `;
   document.getElementById("sources-list").innerHTML = DATA.primary_sources
@@ -422,7 +444,8 @@ function renderStats() {
 }
 
 function matches(c) {
-  if (activeFilter === "verified_public" && c.current_day_status !== "verified_public") return false;
+  if (activeFilter === "self_attested" && c.current_day_status !== "self_attested") return false;
+  if (activeFilter === "verified_public" && !["verified_public", "self_attested"].includes(c.current_day_status)) return false;
   if (activeFilter === "linkedin" && !c.linkedin_url) return false;
   if (activeFilter === "in_memoriam" && c.current_day_status !== "in_memoriam") return false;
   if (activeFilter === "open" && !["name_in_credits_open", "handle_open_to_claim"].includes(c.current_day_status)) return false;
@@ -440,6 +463,29 @@ function esc(s) {
   return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 }
 
+function iAmHereUrl(c) {
+  const title = `I Am Here: ${c.handle} (${c.id})`;
+  const body = [
+    `- [x] Yes — this entry on https://mudlegends.com/#${c.id} is accurate, and I am here.`,
+    `- Handle: ${c.handle}`,
+    `- Card URL: https://mudlegends.com/#${c.id}`,
+    `- Optional LinkedIn / website / current-day note:`,
+    `- Optional corrections or memories to add:`,
+  ].join("\n");
+  return `https://github.com/avasol/mudlegends/issues/new?labels=self-attestation&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+function highlightAnchor() {
+  const hash = (window.location.hash || "").replace(/^#/, "");
+  document.querySelectorAll(".card.anchored").forEach(el => el.classList.remove("anchored"));
+  if (!hash) return;
+  const target = document.getElementById(hash);
+  if (target && target.classList.contains("card")) {
+    target.classList.add("anchored");
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
 function renderGrid() {
   const items = DATA.contributors.filter(matches);
   const el = document.getElementById("grid");
@@ -448,10 +494,10 @@ function renderGrid() {
     return;
   }
   el.innerHTML = items.map(c => `
-    <article class="card">
+    <article class="card" id="${esc(c.id)}">
       <div class="card-top">
         <div>
-          <h2 class="handle">${esc(c.handle)}</h2>
+          <h2 class="handle">${esc(c.handle)}<a class="anchor-link" href="#${esc(c.id)}" title="Direct link to ${esc(c.handle)}">#</a></h2>
           ${c.real_name ? `<div class="real-name">${esc(c.real_name)}</div>` : `<div class="real-name" style="font-style:italic;">Handle-only in primary archive</div>`}
           ${c.aliases && c.aliases.length ? `<div class="aliases">aka ${esc(c.aliases.join(" · "))}</div>` : ""}
         </div>
@@ -470,11 +516,15 @@ function renderGrid() {
           <a href="${esc(c.source_url)}" target="_blank" rel="noopener">Primary Artifact ↗</a>
           ${c.current_day_url ? `<a href="${esc(c.current_day_url)}" target="_blank" rel="noopener">Current-Day Record ↗</a>` : ""}
           ${c.linkedin_url ? `<a href="${esc(c.linkedin_url)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ""}
+          ${c.attestation_url ? `<a href="${esc(c.attestation_url)}" target="_blank" rel="noopener">Self-Attestation ↗</a>` : ""}
+          ${(c.current_day_status !== "self_attested" && c.current_day_status !== "in_memoriam") ? `<a class="iamhere" href="${esc(iAmHereUrl(c))}" target="_blank" rel="noopener">I Am Here — Confirm ↗</a>` : ""}
         </div>
       </div>
     </article>
   `).join("");
+  highlightAnchor();
 }
+window.addEventListener("hashchange", highlightAnchor);
 
 document.getElementById("search").addEventListener("input", e => {
   query = e.target.value.trim().toLowerCase();

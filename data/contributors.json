@@ -141,10 +141,11 @@
       "historical_contribution": "TMI-2 contributor & StarMUD developer; contributed GDBM database support (PACKAGE_GDBM) to the MudOS driver (June 1996).",
       "primary_citation": "MudOS ChangeLog.alpha (June 1996, Tim Hollebeek): '* added Blackheart's diffs for using gdbm. See PACKAGE_GDBM'",
       "source_url": "https://discworld.starturtle.net/lpc/playing/documentation.c?path=/driver/Changes/ChangeLog.alpha",
-      "current_day_status": "verified_public",
+      "current_day_status": "self_attested",
       "current_day_summary": "Founder & architect of Aedelgard (MIT open-source persistent, model-independent AI governance and memory architecture).",
       "current_day_url": "https://github.com/avasol/aedelgard-core",
-      "linkedin_url": "https://www.linkedin.com/in/thomasavasol"
+      "linkedin_url": "https://www.linkedin.com/in/thomasavasol",
+      "attestation_url": "https://www.linkedin.com/feed/update/urn:li:share:7535388041457065985/"
     },
     {
       "id": "buddha",
