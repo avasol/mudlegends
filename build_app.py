@@ -265,6 +265,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     border-radius: 999px;
   }
   .badge.verified_public { background: var(--verified-bg); color: var(--verified); }
+  .badge.in_memoriam { background: #2E2A27; color: #F5EFE4; }
   .badge.name_in_credits_open { background: var(--credits-bg); color: var(--credits); }
   .badge.handle_open_to_claim { background: var(--open-bg); color: var(--open); }
   .today-text {
@@ -351,6 +352,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       <button class="pill" data-filter="LPMud">LPMud 1989</button>
       <button class="pill" data-filter="FluffOS">FluffOS</button>
       <button class="pill" data-filter="verified_public">Verified Today</button>
+      <button class="pill" data-filter="linkedin">LinkedIn</button>
+      <button class="pill" data-filter="in_memoriam">In Memoriam</button>
       <button class="pill" data-filter="open">Open to Claim</button>
     </div>
     <button class="btn-primary" id="open-claim">+ Submit / Claim Handle</button>
@@ -393,6 +396,7 @@ const DATA = __DATA_JSON__;
 
 const BADGE_LABEL = {
   verified_public: "Verified (Public Record)",
+  in_memoriam: "In Memoriam (Verified)",
   name_in_credits_open: "Name in 1990s Credits · Today Open",
   handle_open_to_claim: "Handle in Archive · Open to Claim"
 };
@@ -419,7 +423,9 @@ function renderStats() {
 
 function matches(c) {
   if (activeFilter === "verified_public" && c.current_day_status !== "verified_public") return false;
-  if (activeFilter === "open" && c.current_day_status === "verified_public") return false;
+  if (activeFilter === "linkedin" && !c.linkedin_url) return false;
+  if (activeFilter === "in_memoriam" && c.current_day_status !== "in_memoriam") return false;
+  if (activeFilter === "open" && !["name_in_credits_open", "handle_open_to_claim"].includes(c.current_day_status)) return false;
   if (["TMI-2", "Lima", "Nightmare", "Discworld", "MudOS", "LPMud", "FluffOS"].includes(activeFilter) && !(c.ecosystem || []).includes(activeFilter)) return false;
   if (!query) return true;
   const hay = [
@@ -463,6 +469,7 @@ function renderGrid() {
         <div class="links">
           <a href="${esc(c.source_url)}" target="_blank" rel="noopener">Primary Artifact ↗</a>
           ${c.current_day_url ? `<a href="${esc(c.current_day_url)}" target="_blank" rel="noopener">Current-Day Record ↗</a>` : ""}
+          ${c.linkedin_url ? `<a href="${esc(c.linkedin_url)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ""}
         </div>
       </div>
     </article>

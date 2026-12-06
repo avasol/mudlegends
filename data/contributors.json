@@ -78,7 +78,8 @@
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.LPmud",
       "current_day_status": "verified_public",
       "current_day_summary": "Swedish computer scientist (formerly Chalmers University of Technology), renowned for functional programming and Haskell compiler implementations.",
-      "current_day_url": "https://en.wikipedia.org/wiki/Lennart_Augustsson"
+      "current_day_url": "https://en.wikipedia.org/wiki/Lennart_Augustsson",
+      "linkedin_url": "https://www.linkedin.com/in/augustss"
     },
     {
       "id": "henry-spencer",
@@ -113,9 +114,9 @@
       "historical_contribution": "Implemented smalloc.c memory allocator for the LPMud driver.",
       "primary_citation": "Credits.LPmud: 'Sean T Barrett made smalloc.c.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.LPmud",
-      "current_day_status": "name_in_credits_open",
-      "current_day_summary": "Listed in Credits.LPmud; modern public profile link open for verified archival citation.",
-      "current_day_url": ""
+      "current_day_status": "verified_public",
+      "current_day_summary": "Verified public record: creator of the stb single-file public-domain C libraries and Indie Game Jam co-founder (@nothings on GitHub / nothings.org).",
+      "current_day_url": "https://nothings.org/"
     },
     {
       "id": "blackheart",
@@ -184,9 +185,9 @@
       "historical_contribution": "Primary MudOS maintainer (269+ ChangeLog entries, LPC->C), TMI-2 contributor, and co-architect of the Lima mudlib (57 file headers in quixadhal/lima/lib).",
       "primary_citation": "Credits.MudOS: 'Tim Hollebeek (Beek) - LPC->C and patches, compiler rewrite, new function pointers, etc'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
-      "current_day_status": "name_in_credits_open",
-      "current_day_summary": "Real name verified in Credits.MudOS; current-day profile open for verified public link or self-claim.",
-      "current_day_url": ""
+      "current_day_status": "verified_public",
+      "current_day_summary": "Verified public record: PKI & post-quantum cryptography standards engineer at DigiCert (@timfromdigicert on GitHub).",
+      "current_day_url": "https://github.com/timfromdigicert"
     },
     {
       "id": "truilkan",
@@ -290,9 +291,10 @@
       "historical_contribution": "MudOS core patches, function-table search optimization, Amiga support, driver docs (12+ ChangeLog.alpha entries).",
       "primary_citation": "Credits.MudOS: 'Anthon Pang (Robocoder) - provided various patches, optimize function table search, amiga support'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
-      "current_day_status": "name_in_credits_open",
-      "current_day_summary": "Real name verified in Credits.MudOS; current-day profile open for verified public link or self-claim.",
-      "current_day_url": ""
+      "current_day_status": "verified_public",
+      "current_day_summary": "Verified public record: software engineer & open-source contributor (@robocoder on GitHub; self-linked LinkedIn profile).",
+      "current_day_url": "https://github.com/robocoder",
+      "linkedin_url": "https://www.linkedin.com/in/robocoder"
     },
     {
       "id": "symmetry",
@@ -335,7 +337,8 @@
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
       "current_day_status": "verified_public",
       "current_day_summary": "Open-source software architect, speaker, and advocate (Austin, TX); verified via Wikipedia.",
-      "current_day_url": "https://en.wikipedia.org/wiki/Greg_Stein"
+      "current_day_url": "https://en.wikipedia.org/wiki/Greg_Stein",
+      "linkedin_url": "https://www.linkedin.com/in/gstein"
     },
     {
       "id": "descartes",
@@ -354,9 +357,9 @@
       "historical_contribution": "Creator of Nightmare & Dead Souls mudlibs (459 .lpc file headers in fluffos/dead-souls/lib), original MudOS Win32 port, and mSQL integration.",
       "primary_citation": "Credits.MudOS: 'George Reese (Descartes) - bug reports, original Win32 port, mSQL support'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
-      "current_day_status": "name_in_credits_open",
-      "current_day_summary": "Real name verified in Credits.MudOS; current-day profile link open for verified archival citation.",
-      "current_day_url": ""
+      "current_day_status": "verified_public",
+      "current_day_summary": "Verified public record: American computer programmer, technical author, and cloud computing architect (Wikidata Q5543776).",
+      "current_day_url": "https://www.wikidata.org/wiki/Q5543776"
     },
     {
       "id": "pinkfish",
@@ -393,9 +396,9 @@
       "historical_contribution": "MudOS 386BSD port and extensive overhaul of MudOS man pages.",
       "primary_citation": "Credits.MudOS / Credits.docs: 'Luke Mewborn/Mewburn (Zak) - provided patches allowing MudOS to run on 386BSD; many helpful modifications to the MudOS man pages.'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.docs",
-      "current_day_status": "name_in_credits_open",
-      "current_day_summary": "Real name verified in Credits.docs; current-day profile open for verified public link or self-claim.",
-      "current_day_url": ""
+      "current_day_status": "verified_public",
+      "current_day_summary": "Verified public record: NetBSD core developer (rc.d(8) & tnftp maintainer, Canberra, Australia; @lukem on GitHub / mewburn.net).",
+      "current_day_url": "https://mewburn.net/luke/"
     },
     {
       "id": "cynosure",
@@ -456,9 +459,9 @@
       "historical_contribution": "Core TMI-2 maintainer & admin (96 file headers and 50+ ChangeLog entries across adm/daemons, obj/shells/term.c, and Intermud) plus 13+ MudOS ChangeLog.alpha bug reports and fixes.",
       "primary_citation": "kimdwch/tmi2 lib/obj/ChangeLog: 'Paul Wouters (Leto)' + lib/adm/etc/groups.bak (admin) + MudOS ChangeLog.alpha",
       "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/obj/ChangeLog",
-      "current_day_status": "name_in_credits_open",
-      "current_day_summary": "Real name verified in TMI-2 obj/ChangeLog; current-day profile open for verified public link or self-claim.",
-      "current_day_url": ""
+      "current_day_status": "verified_public",
+      "current_day_summary": "Verified public record: VPN, IKE/IPsec & DNSSEC engineer (@libreswan, Security at Aiven; self-attested @letoams on GitHub / nohats.ca).",
+      "current_day_url": "https://github.com/letoams"
     },
     {
       "id": "wodan",
@@ -536,9 +539,10 @@
       "historical_contribution": "MD5 crypt() implementation and driver fixes in MudOS.",
       "primary_citation": "Credits.MudOS: 'Ben Gras (Fermat) - MD5 crypt(), various fixes'",
       "source_url": "https://github.com/fluffos/fluffos/blob/master/docs/archive/Credits.MudOS",
-      "current_day_status": "name_in_credits_open",
-      "current_day_summary": "Real name verified in Credits.MudOS; current-day profile open for verified public link or self-claim.",
-      "current_day_url": ""
+      "current_day_status": "verified_public",
+      "current_day_summary": "Verified public record: hardware & systems security researcher in Amsterdam (Shrike Systems, @bengras on GitHub; self-linked LinkedIn profile).",
+      "current_day_url": "https://github.com/bengras",
+      "linkedin_url": "https://www.linkedin.com/in/bengras"
     },
     {
       "id": "mobydick",
@@ -620,7 +624,8 @@
       "source_url": "https://github.com/kimdwch/tmi2/blob/master/lib/adm/daemons/ChangeLog",
       "current_day_status": "verified_public",
       "current_day_summary": "Verified public record: German-American computer security & cryptography researcher (PhD U. Michigan; Distinguished Engineer at Google 2003–2018; bcrypt, OpenSSH, libevent).",
-      "current_day_url": "https://en.wikipedia.org/wiki/Niels_Provos"
+      "current_day_url": "https://en.wikipedia.org/wiki/Niels_Provos",
+      "linkedin_url": "https://www.linkedin.com/in/nielsprovos"
     },
     {
       "id": "rust",
